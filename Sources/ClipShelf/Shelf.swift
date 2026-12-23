@@ -86,7 +86,7 @@ final class ShelfController: NSObject, NSWindowDelegate {
         model.board = nil
         let mouse = NSEvent.mouseLocation
         let screen = NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) } ?? NSScreen.main ?? NSScreen.screens[0]
-        let area = screen.visibleFrame
+        let area = screen.frame                 // not visibleFrame: the shelf covers the Dock
         panel.setFrame(NSRect(x: area.minX + 8, y: area.minY + 8, width: area.width - 16, height: 308), display: false)
         // Fresh view on every open, so the search field takes focus again.
         panel.contentView = NSHostingView(rootView: ShelfView(model: model, controller: self))
@@ -120,7 +120,7 @@ final class ShelfController: NSObject, NSWindowDelegate {
         let bottom = panel.frame.maxY + 10
         let width = min(900, area.width - 16), height = min(640, area.maxY - bottom - 8)
         preview.contentView = NSHostingView(rootView: PreviewView(model: model))
-        preview.setFrame(NSRect(x: area.midX - width / 2, y: bottom, width: width, height: height), display: true)
+        preview.setFrame(NSRect(x: panel.frame.midX - width / 2, y: bottom, width: width, height: height), display: true)
         preview.orderFrontRegardless()
     }
 
