@@ -3,6 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key><string>ClipShelf</string>
+    <key>CFBundleIconFile</key><string>Copycat.icns</string>
     <key>CFBundleIdentifier</key><string>dev.clipshelf.ClipShelf</string>
     <key>CFBundleName</key><string>ClipShelf</string>
     <key>CFBundlePackageType</key><string>APPL</string>

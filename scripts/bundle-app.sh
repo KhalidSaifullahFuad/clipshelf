@@ -12,9 +12,10 @@ swift build -c release
 APP=.build/ClipShelf.app      # hidden, so Spotlight only offers the copy in Applications
 BUNDLE_ID=dev.clipshelf.ClipShelf
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/ClipShelf "$APP/Contents/MacOS/"
 cp Resources/Info.plist "$APP/Contents/"
+cp Resources/Copycat.icns "$APP/Contents/Resources/"
 
 if [[ -z "${SIGN_ID:-}" ]] && security find-identity -p codesigning 2>/dev/null | grep -q '"Typist Dev"'; then
   SIGN_ID="Typist Dev"
